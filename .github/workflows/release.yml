@@ -56,14 +56,14 @@ jobs:
             os: ubuntu-24.04
             deb: armhf
             smoke: false
-          # Both macOS slices build on Apple Silicon: Xcode carries the
-          # x86_64 SDK, so clang cross-targets it natively. The Intel macos-13
-          # image is being retired and queues for 15 minutes or more, which is
-          # a poor thing to have a release depend on.
+          # Both macOS slices build on the hosted Apple Silicon image: Xcode
+          # carries the x86_64 SDK, so clang cross-targets it natively. Track
+          # macos-latest rather than a numbered image, whose retirement cancels
+          # the job before it starts.
           - rid: osx-x64
-            os: macos-14
+            os: macos-latest
           - rid: osx-arm64
-            os: macos-14
+            os: macos-latest
             exercise: true
           - rid: win-x64
             os: windows-latest
