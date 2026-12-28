@@ -56,15 +56,16 @@ jobs:
             os: ubuntu-24.04
             deb: armhf
             smoke: false
-          # Both macOS slices build on Apple Silicon: Xcode carries the
-          # x86_64 SDK, so clang cross-targets it natively. The Intel macos-13
-          # image is being retired and queues for 15 minutes or more, which is
-          # a poor thing to have a release depend on.
+          # Both macOS slices build on the standard Intel macOS 26 image:
+          # Xcode carries both SDKs and clang cross-targets arm64 natively.
+          # macos-14 was retired on 2026-11-02; the arm64 hosted images are
+          # capacity-constrained and left the macOS jobs queued until the
+          # runner acquisition timed out. The arm64 slice therefore cannot be
+          # executed on this runner, so it has no runtime exercise step.
           - rid: osx-x64
-            os: macos-14
+            os: macos-26-intel
           - rid: osx-arm64
-            os: macos-14
-            exercise: true
+            os: macos-26-intel
           - rid: win-x64
             os: windows-latest
     steps:
@@ -189,8 +190,8 @@ jobs:
       # actually asks for a serial port: the binary starts, prints its version
       # and passes every other check with its serial support unloadable. So
       # unpack the real download and make it try. Only where the runner can
-      # execute what it built, which rules out armhf and the x64 macOS slice
-      # that is cross-built on Apple Silicon.
+      # execute what it built, which rules out armhf and the arm64 macOS slice
+      # that is cross-built on the Intel macOS runner.
       - name: Check the download can reach a serial port
         if: matrix.exercise
         shell: bash
