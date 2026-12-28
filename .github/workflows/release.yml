@@ -56,14 +56,15 @@ jobs:
             os: ubuntu-24.04
             deb: armhf
             smoke: false
-          # Both macOS slices build on the hosted Apple Silicon image: Xcode
-          # carries the x86_64 SDK, so clang cross-targets it natively.
-          # macos-14 was retired on 2026-11-02 (jobs cancelled before starting);
-          # pin macOS 26 arm64 rather than the moving macos-latest alias.
+          # Both macOS slices build on the standard Intel macOS 26 image:
+          # Xcode carries both SDKs and clang cross-targets arm64 natively.
+          # macos-14 was retired on 2026-11-02; the arm64 hosted images are
+          # capacity-constrained and left the macOS jobs queued until the
+          # runner acquisition timed out.
           - rid: osx-x64
-            os: macos-26
+            os: macos-26-intel
           - rid: osx-arm64
-            os: macos-26
+            os: macos-26-intel
             exercise: true
           - rid: win-x64
             os: windows-latest
