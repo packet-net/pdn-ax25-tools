@@ -19,6 +19,8 @@ name: deps
 on:
   schedule:
     - cron: '17 5 * * *'
+  repository_dispatch:  # from packet-net/deps, when a package used here is released
+    types: [upstream-released]
   workflow_dispatch:
 
 concurrency:
